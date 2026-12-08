@@ -65,194 +65,174 @@
       .name { font-size: 16px; }
       .programme { padding-top: 24px; padding-bottom: 22px; }
     }
+
+    /* Falling snow overlay: never blocks taps/clicks */
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 20;
+      pointer-events: none;
+    }
+    .brand-logo {
+      display: block;
+      width: clamp(142px, 21vw, 178px);
+      height: auto;
+      max-height: 82px;
+      object-fit: contain;
+      margin: 0 auto 16px;
+      filter: drop-shadow(0 2px 8px rgba(0,0,0,.18));
+    }
+    @media (max-width: 480px) {
+      .hero { padding-top: 32px; }
+      .brand-logo { width: 148px; max-height: 68px; margin-bottom: 13px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #snow-canvas { display: none; }
+    }
+
     @media print {
       body { background: white; }
       .hero { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
       main { margin-top: -18px; }
       .programme { box-shadow: none; }
     }
-
-    .language-switcher {
-      position: absolute; top: 18px; right: 18px; z-index: 2;
-      display: flex; align-items: center; gap: 6px;
-      font: 600 12px Arial, sans-serif;
-    }
-    .language-switcher label { color: #f7f0e2; }
-    .language-switcher select {
-      appearance: none; -webkit-appearance: none;
-      border: 1px solid rgba(228,202,141,.8); border-radius: 20px;
-      background: rgba(255,255,255,.10); color: #fff8e9;
-      padding: 8px 28px 8px 12px; font: 600 12px Arial, sans-serif;
-      cursor: pointer; outline: none;
-    }
-    .language-switcher select option { color: #26352f; background: #fffdf8; }
-    [lang="ru"], [lang="zh-CN"] { font-family: Arial, "Noto Sans", sans-serif; }
-    @media (max-width: 480px) {
-      .language-switcher { top: 12px; right: 12px; }
-      .language-switcher select { padding: 7px 24px 7px 9px; }
-    }
-
   </style>
 </head>
 <body>
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
   <header class="hero">
-    <div class="language-switcher">
-      <label for="languageSelect" data-i18n="languageLabel">Language</label>
-      <select id="languageSelect" aria-label="Select language">
-        <option value="en">English</option>
-        <option value="ru">Русский</option>
-        <option value="zh-CN">中文</option>
-      </select>
-    </div>
-    <div class="eyebrow" data-i18n="eyebrow">A SEASON OF JOY & TOGETHERNESS</div>
-    <h1 data-i18n="title">Merry Christmas</h1>
-    <p class="subtitle" data-i18n="subtitle">An Evening of Joy, Music &amp; Celebration</p>
+    <img class="brand-logo" src="data:image/webp;base64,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" alt="Chanalai Hillside Resort logo">
+    <div class="eyebrow">A SEASON OF JOY & TOGETHERNESS</div>
+    <h1>Merry Christmas</h1>
+    <p class="subtitle">An Evening of Joy, Music &amp; Celebration</p>
     <div class="property">CHANALAI HILLSIDE RESORT</div>
   </header>
 
   <main>
     <section class="programme" aria-labelledby="programme-title">
-      <h2 id="programme-title" data-i18n="programmeTitle">CHRISTMAS EVE · EVENT PROGRAMME</h2>
+      <h2 id="programme-title">CHRISTMAS EVE · EVENT PROGRAMME</h2>
 
       <article class="event">
         <div class="time">18:30 – 19:00</div>
-        <div><div class="name" data-i18n="event1">Welcome &amp; Guest Reception</div><div class="detail" data-i18n="detail1">Welcome guests by our MC with relaxing acoustic background music.</div></div>
+        <div><div class="name">Welcome &amp; Guest Reception</div><div class="detail">Welcome guests by our MC with relaxing acoustic background music.</div></div>
       </article>
       <article class="event">
         <div class="time">19:00 – 19:10</div>
-        <div><div class="name" data-i18n="event2">Buffet Dinner Opening</div><div class="detail" data-i18n="detail2">Our MC announces the opening of the buffet line.</div></div>
+        <div><div class="name">Buffet Dinner Opening</div><div class="detail">Our MC announces the opening of the buffet line.</div></div>
       </article>
       <article class="event">
         <div class="time">19:10 – 20:10</div>
-        <div><div class="name" data-i18n="event3">Duo Band – Live Music</div><div class="detail" data-i18n="detail3">Enjoy live music throughout your dinner.</div></div>
+        <div><div class="name">Duo Band – Live Music</div><div class="detail">Enjoy live music throughout your dinner.</div></div>
       </article>
       <article class="event">
         <div class="time">20:10 – 20:20</div>
-        <div><div class="name" data-i18n="event4">Christmas Carol Performance</div><div class="detail" data-i18n="detail4">Three Christmas carols performed by our Management Team.</div></div>
+        <div><div class="name">Christmas Carol Performance</div><div class="detail">Three Christmas carols performed by our Management Team.</div></div>
       </article>
       <article class="event">
         <div class="time">20:20 – 20:30</div>
-        <div><div class="name" data-i18n="event5">Special Staff Performance</div><div class="detail" data-i18n="detail5">Enjoy a special performance by our resort team.</div></div>
+        <div><div class="name">Special Staff Performance</div><div class="detail">Enjoy a special performance by our resort team.</div></div>
       </article>
       <article class="event">
         <div class="time">20:30 – 21:00</div>
-        <div><div class="name" data-i18n="event3">Duo Band – Live Music</div><div class="detail" data-i18n="detail6">Sit back and enjoy more festive live music.</div></div>
+        <div><div class="name">Duo Band – Live Music</div><div class="detail">Sit back and enjoy more festive live music.</div></div>
       </article>
       <article class="event">
         <div class="time">21:00 – 21:15</div>
-        <div><div class="name" data-i18n="event7">Santa Claus Arrival &amp; Gift Giving</div><div class="detail" data-i18n="detail7">Meet Santa Claus as he arrives with special gifts for our guests and little ones.</div></div>
+        <div><div class="name">Santa Claus Arrival &amp; Gift Giving</div><div class="detail">Meet Santa Claus as he arrives with special gifts for our guests and little ones.</div></div>
       </article>
       <article class="event">
         <div class="time">21:15 – 22:30</div>
-        <div><div class="name" data-i18n="event8">Live Music &amp; Dance Party</div><div class="detail" data-i18n="detail8">Enjoy the Duo Band and dance music. Let’s celebrate together!</div></div>
+        <div><div class="name">Live Music &amp; Dance Party</div><div class="detail">Enjoy the Duo Band and dance music. Let’s celebrate together!</div></div>
       </article>
 
       <div class="closing">
-        <strong data-i18n="closingTitle">Merry Christmas &amp; Happy New Year!</strong>
-        <span data-i18n="closingText">Thank you for celebrating this special evening with us.</span>
+        <strong>Merry Christmas &amp; Happy New Year!</strong>
+        <span>Thank you for celebrating this special evening with us.</span>
       </div>
     </section>
   </main>
-  <footer data-i18n="footer">CHRISTMAS EVE EVENT PROGRAMME · CHANALAI HILLSIDE RESORT</footer>
+  <footer>CHRISTMAS EVE EVENT PROGRAMME · CHANALAI HILLSIDE RESORT</footer>
 
   <script>
-    const translations = {
-      en: {
-        languageLabel: "Language",
-        eyebrow: "A SEASON OF JOY & TOGETHERNESS",
-        title: "Merry Christmas",
-        subtitle: "An Evening of Joy, Music & Celebration",
-        programmeTitle: "CHRISTMAS EVE · EVENT PROGRAMME",
-        event1: "Welcome & Guest Reception",
-        detail1: "Welcome guests by our MC with relaxing acoustic background music.",
-        event2: "Buffet Dinner Opening",
-        detail2: "Our MC announces the opening of the buffet line.",
-        event3: "Duo Band – Live Music",
-        detail3: "Enjoy live music throughout your dinner.",
-        event4: "Christmas Carol Performance",
-        detail4: "Three Christmas carols performed by our Management Team.",
-        event5: "Special Staff Performance",
-        detail5: "Enjoy a special performance by our resort team.",
-        event6: "Duo Band – Live Music",
-        detail6: "Sit back and enjoy more festive live music.",
-        event7: "Santa Claus Arrival & Gift Giving",
-        detail7: "Meet Santa Claus as he arrives with special gifts for our guests and little ones.",
-        event8: "Live Music & Dance Party",
-        detail8: "Enjoy the Duo Band and dance music. Let’s celebrate together!",
-        closingTitle: "Merry Christmas & Happy New Year!",
-        closingText: "Thank you for celebrating this special evening with us.",
-        footer: "CHRISTMAS EVE EVENT PROGRAMME · CHANALAI HILLSIDE RESORT"
-      },
-      ru: {
-        languageLabel: "Язык",
-        eyebrow: "ВРЕМЯ РАДОСТИ И ЕДИНСТВА",
-        title: "С Рождеством!",
-        subtitle: "Вечер радости, музыки и праздника",
-        programmeTitle: "РОЖДЕСТВЕНСКИЙ ВЕЧЕР · ПРОГРАММА",
-        event1: "Приветствие и встреча гостей",
-        detail1: "Наш ведущий приветствует гостей под приятную фоновую акустическую музыку.",
-        event2: "Открытие ужина «Шведский стол»",
-        detail2: "Ведущий объявляет о начале ужина «Шведский стол».",
-        event3: "Дуэт — живая музыка",
-        detail3: "Наслаждайтесь живой музыкой во время ужина.",
-        event4: "Исполнение рождественских гимнов",
-        detail4: "Команда руководства исполнит три рождественские песни.",
-        event5: "Специальное выступление сотрудников",
-        detail5: "Насладитесь специальным выступлением команды нашего курорта.",
-        event6: "Дуэт — живая музыка",
-        detail6: "Расслабьтесь и наслаждайтесь праздничной живой музыкой.",
-        event7: "Прибытие Санта-Клауса и вручение подарков",
-        detail7: "Встретьте Санта-Клауса, который прибудет со специальными подарками для гостей и детей.",
-        event8: "Живая музыка и танцевальная вечеринка",
-        detail8: "Наслаждайтесь музыкой дуэта и танцами. Давайте праздновать вместе!",
-        closingTitle: "С Рождеством и Новым годом!",
-        closingText: "Спасибо, что провели этот особенный вечер вместе с нами.",
-        footer: "РОЖДЕСТВЕНСКАЯ ПРОГРАММА · CHANALAI HILLSIDE RESORT"
-      },
-      "zh-CN": {
-        languageLabel: "语言",
-        eyebrow: "欢乐与团聚的季节",
-        title: "圣诞快乐",
-        subtitle: "充满欢乐、音乐与庆祝的夜晚",
-        programmeTitle: "平安夜 · 活动节目安排",
-        event1: "欢迎仪式及宾客接待",
-        detail1: "主持人将在轻松的原声音乐伴奏下欢迎各位宾客。",
-        event2: "自助晚餐开始",
-        detail2: "主持人宣布自助晚餐正式开始。",
-        event3: "双人乐队现场演奏",
-        detail3: "享受现场音乐，伴您度过愉快的晚餐时光。",
-        event4: "圣诞颂歌表演",
-        detail4: "由酒店管理团队为大家演唱三首圣诞颂歌。",
-        event5: "员工特别表演",
-        detail5: "欣赏度假村团队带来的特别节目。",
-        event6: "双人乐队现场演奏",
-        detail6: "放松身心，继续欣赏充满节日气氛的现场音乐。",
-        event7: "圣诞老人到场及赠送礼物",
-        detail7: "欢迎圣诞老人到来，他将为宾客和小朋友送上特别礼物。",
-        event8: "现场音乐与舞会",
-        detail8: "欣赏双人乐队演奏，尽情跳舞。让我们一起欢庆！",
-        closingTitle: "圣诞快乐，新年快乐！",
-        closingText: "感谢您与我们共度这个特别的夜晚。",
-        footer: "平安夜活动节目 · CHANALAI HILLSIDE RESORT"
-      }
-    };
+    (() => {
+      const canvas = document.getElementById("snow-canvas");
+      if (!canvas) return;
 
-    const languageSelect = document.getElementById("languageSelect");
-    function setLanguage(language) {
-      const dictionary = translations[language] || translations.en;
-      document.documentElement.lang = language;
-      document.querySelectorAll("[data-i18n]").forEach((element) => {
-        const key = element.dataset.i18n;
-        if (dictionary[key]) element.textContent = dictionary[key];
+      const reduceMotion = window.matchMedia &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduceMotion) return;
+
+      const ctx = canvas.getContext("2d", { alpha: true });
+      if (!ctx) return;
+
+      let width = 0;
+      let height = 0;
+      let flakes = [];
+      let animationId = 0;
+      let lastFrame = 0;
+
+      const makeFlake = (randomY = false) => ({
+        x: Math.random() * width,
+        y: randomY ? Math.random() * height : -8,
+        radius: 0.8 + Math.random() * 2.1,
+        speed: 0.35 + Math.random() * 1.05,
+        drift: (Math.random() - 0.5) * 0.55,
+        opacity: 0.28 + Math.random() * 0.58,
+        phase: Math.random() * Math.PI * 2
       });
-      languageSelect.value = language;
-      try { localStorage.setItem("christmasProgrammeLanguage", language); } catch (error) {}
-    }
 
-    languageSelect.addEventListener("change", (event) => setLanguage(event.target.value));
-    let savedLanguage = "en";
-    try { savedLanguage = localStorage.getItem("christmasProgrammeLanguage") || "en"; } catch (error) {}
-    setLanguage(translations[savedLanguage] ? savedLanguage : "en");
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const count = width < 600 ? 32 : width < 1000 ? 48 : 68;
+        flakes = Array.from({ length: count }, () => makeFlake(true));
+      }
+
+      function draw(time) {
+        animationId = requestAnimationFrame(draw);
+        if (time - lastFrame < 32) return;
+        lastFrame = time;
+
+        ctx.clearRect(0, 0, width, height);
+        for (const flake of flakes) {
+          flake.phase += 0.012;
+          flake.y += flake.speed;
+          flake.x += flake.drift + Math.sin(flake.phase) * 0.35;
+
+          if (flake.y > height + 10) {
+            flake.y = -10;
+            flake.x = Math.random() * width;
+          }
+          if (flake.x < -10) flake.x = width + 10;
+          if (flake.x > width + 10) flake.x = -10;
+
+          ctx.beginPath();
+          ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 255, 255, ${flake.opacity})`;
+          ctx.fill();
+        }
+      }
+
+      resize();
+      window.addEventListener("resize", resize, { passive: true });
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+          cancelAnimationFrame(animationId);
+          animationId = 0;
+        } else if (!animationId) {
+          lastFrame = 0;
+          animationId = requestAnimationFrame(draw);
+        }
+      });
+      animationId = requestAnimationFrame(draw);
+    })();
   </script>
 
 </body>
