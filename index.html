@@ -179,6 +179,77 @@
       main { margin-top: -18px; }
       .programme { box-shadow: none; }
     }
+  /* Christmas gift-catching mini game */
+.game-panel{position:relative;z-index:3;margin:14px auto 18px;max-width:100%;padding:13px 16px;border:1px solid #c9ae72;border-radius:12px;background:linear-gradient(135deg,#fffdf7,#f1e3c2);box-shadow:0 4px 12px #59431b18;font-family:Arial,sans-serif}
+.game-head{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.game-copy{min-width:0}
+.game-panel h2{margin:0 0 5px;color:#6c171b;font-size:clamp(15px,2.2vw,20px);letter-spacing:.04em}
+.game-rules{margin:0;color:#66563a;font-size:12px;line-height:1.45}
+.gift-score{flex:0 0 auto;min-width:92px;padding:7px 13px;border:1px solid #c8a75d;border-radius:10px;background:#fffaf0;text-align:center;color:#6c171b}
+.gift-score span{display:block;font-size:10px;font-weight:700;letter-spacing:.12em}
+.gift-score strong{display:block;font-size:27px;line-height:1.15;font-variant-numeric:tabular-nums}
+.game-actions{display:flex;align-items:center;gap:12px;margin-top:9px;min-height:30px}
+.game-toggle{border:1px solid #6c171b;border-radius:18px;padding:6px 15px;background:#6c171b;color:#fff;font-weight:700;font-size:12px;cursor:pointer}
+.game-toggle:hover{background:#8a2429}
+.game-status{color:#655638;font-size:12px;font-weight:700;line-height:1.35}
+.gift-layer{position:fixed;inset:0;z-index:8;overflow:hidden;pointer-events:none}
+.falling-gift{position:absolute;top:-105px;pointer-events:auto;animation-name:giftDrop;animation-timing-function:linear;animation-fill-mode:forwards;filter:drop-shadow(0 5px 4px #24170745)}
+.falling-gift.small{width:42px;height:43px}
+.falling-gift.large{width:63px;height:65px}
+.gift-box{position:relative;width:100%;height:100%;padding:0;border:2px solid #75401f;border-radius:6px;background:var(--gift-color,#b8272e);cursor:pointer;overflow:visible;box-shadow:inset 0 2px 4px #fff5,inset 0 -4px 5px #0002}
+.gift-box:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.gift-lid{position:absolute;left:-7%;top:-8%;width:114%;height:22%;border:2px solid #75401f;border-radius:5px;background:var(--gift-lid,#dc5550);box-shadow:inset 0 2px 3px #fff6}
+.gift-ribbon-v{position:absolute;left:40%;top:0;width:20%;height:100%;background:#f6d77e;box-shadow:inset 1px 0 #fff7,inset -1px 0 #8f681b55}
+.gift-ribbon-h{position:absolute;left:0;top:41%;width:100%;height:17%;background:#f6d77e;box-shadow:inset 0 1px #fff7,inset 0 -1px #8f681b55}
+.gift-bow{position:absolute;left:50%;top:-21%;width:31%;height:22%;transform:translateX(-50%)}
+.gift-bow:before,.gift-bow:after{content:"";position:absolute;top:0;width:75%;height:75%;border:3px solid #f6d77e;border-radius:70% 70% 25% 70%;background:#c99b3e}
+.gift-bow:before{left:-45%;transform:rotate(28deg)}.gift-bow:after{right:-45%;transform:scaleX(-1) rotate(28deg)}
+.falling-gift.large .gift-bow{top:-17%;height:24%}
+.gift-reveal{display:none;position:absolute;inset:-8px;align-items:center;justify-content:center;font-size:clamp(32px,5vw,48px);line-height:1;background:#fffaf0;border:2px solid #c9a85d;border-radius:12px;box-shadow:0 4px 15px #0005;pointer-events:none}
+.falling-gift.opened{z-index:12;animation:none!important;filter:none;pointer-events:none}
+.falling-gift.opened .gift-box{background:transparent;border:0;box-shadow:none;overflow:visible;pointer-events:none}
+.falling-gift.opened .gift-lid,.falling-gift.opened .gift-ribbon-v,.falling-gift.opened .gift-ribbon-h,.falling-gift.opened .gift-bow{display:none}
+.falling-gift.opened .gift-reveal{display:flex;animation:giftPop .55s ease-out forwards}
+/* The cursed present turns into a chomping monster with a purple BOOM cloud. */
+.falling-gift.monster-blast{width:min(182px,calc(100vw - 24px))!important;height:154px!important;z-index:20}
+.falling-gift.monster-blast .gift-reveal{inset:0;background:transparent;border:0;border-radius:0;box-shadow:none;overflow:visible}
+.monster-scene{position:relative;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;isolation:isolate}
+.monster-face{position:relative;width:86px;height:72px;margin-top:12px;border:4px solid #280d3e;border-radius:22px 22px 29px 29px;background:radial-gradient(ellipse at 50% 90%,#a33be2 0 14%,transparent 48%),linear-gradient(145deg,#8d42c4,#40105f 72%);box-shadow:0 0 0 3px #d5a4ff66,0 0 20px #9b39dcaa;animation:monsterLunge .38s ease-out both;z-index:2}
+.monster-eye{position:absolute;top:13px;width:19px;height:22px;border-radius:50%;background:radial-gradient(circle at 50% 53%,#25102c 0 25%,#ffed9b 29% 48%,#ff454d 53% 72%,#6f062b 76%);box-shadow:0 0 12px #ff3d62;animation:eyeBlink 1.2s steps(2,end) infinite}
+.monster-eye.left{left:15px;transform:rotate(-10deg)}.monster-eye.right{right:15px;transform:rotate(10deg)}
+.monster-mouth{position:absolute;left:50%;top:38px;transform:translateX(-50%);width:49px;height:22px;border:3px solid #21051f;border-radius:8px 8px 22px 22px;background:#170516;overflow:hidden;animation:jawOpen .38s ease-out both;box-shadow:0 0 8px #ff4d68}
+.monster-mouth:before,.monster-mouth:after{content:"";position:absolute;left:2px;width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent}
+.monster-mouth:before{top:0;border-top:10px solid #fff4dc}.monster-mouth:after{bottom:0;border-bottom:9px solid #fff4dc}
+.monster-smile{position:absolute;left:50%;bottom:5px;transform:translateX(-50%);width:42px;height:4px;border-radius:50%;background:#f1b6ff;opacity:.7}
+.monster-boom{position:absolute;top:0;right:1px;color:#fff1a8;font:bold italic 25px/1 Arial,sans-serif;letter-spacing:-2px;text-shadow:2px 3px 0 #8b1caa,0 0 12px #ef9cff;transform:rotate(9deg);z-index:5;animation:boomStamp .48s cubic-bezier(.2,1.8,.3,1) both}
+.monster-ohno{position:absolute;left:50%;bottom:0;transform:translateX(-50%);white-space:nowrap;padding:4px 11px;border:2px solid #f2c5ff;border-radius:18px;background:#3c1459;color:#fff;font:bold 13px/1.1 Arial,sans-serif;letter-spacing:1px;text-shadow:0 1px 2px #000;box-shadow:0 3px 12px #270b43aa;z-index:6;animation:ohNoDrop .4s .14s ease-out both}
+.purple-smoke{position:absolute;left:50%;top:50%;width:40px;height:40px;border-radius:50%;background:radial-gradient(circle,#e5b2ff 0,#a94be0 40%,#64218e88 72%,transparent 74%);filter:blur(2px);opacity:0;z-index:1;animation:smokePuff 1.25s ease-out forwards}
+.purple-smoke.s1{--sx:-48px;--sy:-35px;animation-delay:0s}.purple-smoke.s2{--sx:44px;--sy:-43px;animation-delay:.06s;width:50px;height:50px}.purple-smoke.s3{--sx:-8px;--sy:-65px;animation-delay:.12s;width:56px;height:56px}.purple-smoke.s4{--sx:65px;--sy:5px;animation-delay:.04s;width:34px;height:34px}.purple-smoke.s5{--sx:-65px;--sy:8px;animation-delay:.08s;width:34px;height:34px}
+@keyframes giftDrop{from{transform:translateY(-10px) rotate(-9deg)}to{transform:translateY(calc(100vh + 150px)) rotate(16deg)}}
+@keyframes giftPop{0%{transform:scale(.35) rotate(-12deg);opacity:0}45%{transform:scale(1.2) rotate(8deg);opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}
+@keyframes monsterLunge{0%{transform:scale(.25) rotate(-14deg)}55%{transform:scale(1.15) rotate(5deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes jawOpen{0%{height:3px;width:18px}100%{height:25px;width:51px}}
+@keyframes eyeBlink{0%,88%,100%{transform:scaleY(1)}92%{transform:scaleY(.12)}}
+@keyframes boomStamp{0%{opacity:0;transform:scale(.15) rotate(-25deg)}75%{opacity:1;transform:scale(1.2) rotate(12deg)}100%{opacity:1;transform:scale(1) rotate(9deg)}}
+@keyframes ohNoDrop{0%{opacity:0;transform:translate(-50%,-15px) scale(.6)}100%{opacity:1;transform:translate(-50%,0) scale(1)}}
+@keyframes smokePuff{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}18%{opacity:.95}100%{opacity:0;transform:translate(calc(-50% + var(--sx)),calc(-50% + var(--sy))) scale(2.1)}}
+@media(max-width:700px){.game-panel{margin:12px 0;padding:11px}.game-head{align-items:center}.game-rules{font-size:11px}.gift-score{min-width:70px;padding:6px 9px}.gift-score strong{font-size:23px}.game-actions{gap:9px}.game-status{font-size:11px}.falling-gift.small{width:38px;height:39px}.falling-gift.large{width:55px;height:57px}}
+@media(prefers-reduced-motion:reduce){.falling-gift{animation-duration:14s!important}}
+
+
+/* Keep the programme's decorative heading ornament off the game title. */
+.game-panel h2::after{content:none;display:none}
+.game-panel{font-family:Arial,sans-serif}
+.gift-layer{font-family:Arial,sans-serif}
+/* A red satin sash identifies a bomb gift before it is clicked. */
+.bomb-gift .gift-ribbon-v,.bomb-gift .gift-ribbon-h{
+  background:linear-gradient(90deg,#8f0714 0%,#ef3345 25%,#c8102e 58%,#f04a56 78%,#8f0714 100%);
+  box-shadow:inset 1px 0 rgba(255,255,255,.55),inset -1px 0 rgba(75,0,0,.45),0 0 5px rgba(150,0,20,.35);
+}
+.bomb-gift .gift-bow:before,.bomb-gift .gift-bow:after{
+  border-color:#b20d22;background:linear-gradient(145deg,#ff6570,#ae071c 72%);
+}
+
   </style>
 </head>
 <body>
@@ -242,7 +313,25 @@
         <span data-i18n="closingText">Thank you for celebrating this special evening with us.</span>
       </div>
     </section>
+
+    <section class="game-panel" id="christmas-gift-game" aria-labelledby="gift-game-title">
+      <div class="game-head">
+        <div class="game-copy">
+          <h2 id="gift-game-title" data-i18n="gameTitle">CHRISTMAS GIFT CATCH</h2>
+          <p class="game-rules" data-i18n="gameRules">Click the falling gifts: large = 3 points • small = 1 point • teddy adds points • red ribbon = bomb and deducts points.</p>
+        </div>
+        <div class="gift-score" aria-live="polite">
+          <span data-i18n="scoreLabel">SCORE</span>
+          <strong id="giftScore">0</strong>
+        </div>
+      </div>
+      <div class="game-actions">
+        <button type="button" class="game-toggle" id="giftToggle" data-i18n="gamePause">Pause Game</button>
+        <span class="game-status" id="giftStatus" aria-live="polite" data-i18n="gameStatus">Catch the gifts!</span>
+      </div>
+    </section>
   </main>
+  <div class="gift-layer" id="giftLayer" aria-label="Falling Christmas gifts"></div>
   <footer data-i18n="footer">CHRISTMAS EVE EVENT PROGRAMME · CHANALAI HILLSIDE RESORT</footer>
 
 
@@ -262,7 +351,10 @@
           event8:"Santa Claus Arrival & Gift Giving", detail8:"Meet Santa Claus as he arrives with special gifts for our guests and little ones.",
           event9:"Live Music & Dance Party", detail9:"Enjoy the Duo Band and dance music. Let’s celebrate together!",
           closingTitle:"Merry Christmas & Happy New Year!", closingText:"Thank you for celebrating this special evening with us.",
-          footer:"CHRISTMAS EVE EVENT PROGRAMME · CHANALAI HILLSIDE RESORT"
+          footer:"CHRISTMAS EVE EVENT PROGRAMME · CHANALAI HILLSIDE RESORT",
+          gameTitle:"CHRISTMAS GIFT CATCH",
+          gameRules:"Click the falling gifts: large = 3 points • small = 1 point • teddy adds points • red ribbon = bomb and deducts points.",
+          scoreLabel:"SCORE", gamePause:"Pause Game", gameResume:"Resume Game", gameStatus:"Catch the gifts!"
         },
         ru: {
           eyebrow:"СЕЗОН РАДОСТИ И ЕДИНСТВА", heroTitle:"С Рождеством!",
@@ -277,7 +369,10 @@
           event8:"Прибытие Санта-Клауса и вручение подарков", detail8:"Встречайте Санта-Клауса с особыми подарками для наших гостей и детей.",
           event9:"Живая музыка и танцевальная вечеринка", detail9:"Наслаждайтесь музыкой дуэта и танцами. Давайте праздновать вместе!",
           closingTitle:"С Рождеством и Новым годом!", closingText:"Спасибо, что разделили с нами этот особенный вечер.",
-          footer:"РОЖДЕСТВЕНСКАЯ ПРОГРАММА · CHANALAI HILLSIDE RESORT"
+          footer:"РОЖДЕСТВЕНСКАЯ ПРОГРАММА · CHANALAI HILLSIDE RESORT",
+          gameTitle:"ЛОВИ РОЖДЕСТВЕНСКИЕ ПОДАРКИ",
+          gameRules:"Нажимайте на падающие подарки: большой = 3 очка • маленький = 1 очко • мишка добавляет очки • красная лента = бомба и отнимает очки.",
+          scoreLabel:"СЧЁТ", gamePause:"Пауза", gameResume:"Продолжить", gameStatus:"Ловите подарки!"
         },
         zh: {
           eyebrow:"欢乐与团聚的季节", heroTitle:"圣诞快乐",
@@ -292,7 +387,10 @@
           event8:"圣诞老人到场及赠送礼物", detail8:"欢迎圣诞老人到来，并为宾客和小朋友送上特别礼物。",
           event9:"现场音乐与舞会", detail9:"欣赏双人乐队演奏，尽情跳舞。让我们一起庆祝！",
           closingTitle:"圣诞快乐 · 新年快乐！", closingText:"感谢您与我们共度这个特别的夜晚。",
-          footer:"平安夜活动节目表 · CHANALAI HILLSIDE RESORT"
+          footer:"平安夜活动节目表 · CHANALAI HILLSIDE RESORT",
+          gameTitle:"圣诞礼物接接乐",
+          gameRules:"点击下落的礼物：大盒 = 3 分 • 小盒 = 1 分 • 玩偶加分 • 红色丝带表示炸弹，会扣分。",
+          scoreLabel:"得分", gamePause:"暂停游戏", gameResume:"继续游戏", gameStatus:"快来接住礼物！"
         }
       };
       function setLanguage(lang) {
@@ -308,6 +406,7 @@
           btn.setAttribute("aria-pressed", String(active));
         });
         try { localStorage.setItem("christmasProgrammeLanguage", lang); } catch (_) {}
+        document.dispatchEvent(new CustomEvent("programme-language-change", { detail: { lang } }));
       }
       document.querySelectorAll(".lang-btn").forEach(btn =>
         btn.addEventListener("click", () => setLanguage(btn.dataset.lang))
@@ -315,6 +414,114 @@
       let saved = "en";
       try { saved = localStorage.getItem("christmasProgrammeLanguage") || "en"; } catch (_) {}
       setLanguage(saved);
+    })();
+  </script>
+
+
+  <script>
+    (() => {
+      const layer = document.getElementById("giftLayer");
+      const scoreEl = document.getElementById("giftScore");
+      const statusEl = document.getElementById("giftStatus");
+      const toggle = document.getElementById("giftToggle");
+      if (!layer || !scoreEl || !statusEl || !toggle) return;
+
+      const gameText = {
+        en: { pause:"Pause Game", resume:"Resume Game", ready:"Catch the gifts!", toy:"Teddy! +{points} points", bomb:"OH NO! −{points} points" },
+        ru: { pause:"Пауза", resume:"Продолжить", ready:"Ловите подарки!", toy:"Мишка! +{points} очка", bomb:"О НЕТ! −{points} очка" },
+        zh: { pause:"暂停游戏", resume:"继续游戏", ready:"快来接住礼物！", toy:"玩偶！+{points} 分", bomb:"糟糕！−{points} 分" }
+      };
+      let score = 0;
+      let running = true;
+      let spawnTimer = null;
+      let language = document.documentElement.lang || "en";
+      const palette = ["#b92932", "#17633f", "#315c9a", "#9b6b20", "#75418a"];
+      const words = () => gameText[language] || gameText.en;
+
+      function updateScore() { scoreEl.textContent = String(score); }
+      function setLanguage(lang) {
+        language = gameText[lang] ? lang : "en";
+        toggle.textContent = running ? words().pause : words().resume;
+      }
+      document.addEventListener("programme-language-change", event => {
+        setLanguage(event.detail && event.detail.lang);
+      });
+
+      function spawnGift() {
+        if (!running || layer.children.length >= 12) return;
+        const large = Math.random() < 0.28;
+        const points = large ? 3 : 1;
+        // Decide the gift type now, so bomb gifts can be recognized by their red sash.
+        const isBomb = Math.random() < 0.28;
+        const wrapper = document.createElement("div");
+        wrapper.className = "falling-gift " + (large ? "large" : "small") + (isBomb ? " bomb-gift" : "");
+        wrapper.style.left = (2 + Math.random() * 91) + "%";
+        wrapper.style.animationDuration = (7 + Math.random() * 5) + "s";
+
+        const color = palette[Math.floor(Math.random() * palette.length)];
+        wrapper.style.setProperty("--gift-color", color);
+        wrapper.style.setProperty("--gift-lid", color);
+
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "gift-box";
+        button.setAttribute("aria-label", (isBomb ? "Bomb gift with red ribbon" : "Prize gift") + (large ? ", large, " : ", small, ") + points + " points");
+        button.innerHTML = '<span class="gift-lid"></span><span class="gift-ribbon-v"></span><span class="gift-ribbon-h"></span><span class="gift-bow"></span><span class="gift-reveal" aria-hidden="true"></span>';
+
+        button.addEventListener("click", () => {
+          if (wrapper.classList.contains("opened")) return;
+          score = isBomb ? Math.max(0, score - points) : score + points;
+          updateScore();
+          wrapper.classList.add("opened");
+          button.disabled = true;
+          const reveal = button.querySelector(".gift-reveal");
+
+          if (!isBomb) {
+            reveal.textContent = "🧸";
+            reveal.setAttribute("aria-label", "Teddy bear");
+            wrapper.style.width = large ? "78px" : "58px";
+            wrapper.style.height = large ? "78px" : "58px";
+            statusEl.textContent = words().toy.replace("{points}", String(points));
+            window.setTimeout(() => wrapper.remove(), 900);
+          } else {
+            wrapper.classList.add("monster-blast");
+            const originalX = (parseFloat(wrapper.style.left) || 2) / 100 * window.innerWidth;
+            const blastWidth = Math.min(182, window.innerWidth - 24);
+            wrapper.style.left = Math.max(12, Math.min(window.innerWidth - blastWidth - 12, originalX - blastWidth / 2)) + "px";
+            wrapper.style.top = Math.max(16, Math.min(window.innerHeight - 190, wrapper.getBoundingClientRect().top)) + "px";
+            reveal.innerHTML = '<span class="purple-smoke s1"></span><span class="purple-smoke s2"></span><span class="purple-smoke s3"></span><span class="purple-smoke s4"></span><span class="purple-smoke s5"></span><span class="monster-scene"><span class="monster-boom">BOOM!</span><span class="monster-face"><i class="monster-eye left"></i><i class="monster-eye right"></i><i class="monster-mouth"><b class="monster-smile"></b></i></span><span class="monster-ohno">OH NO! −' + points + '</span></span>';
+            reveal.setAttribute("aria-label", "Monster gift exploded. OH NO! Minus " + points + " points");
+            statusEl.textContent = words().bomb.replace("{points}", String(points));
+            window.setTimeout(() => wrapper.remove(), 1550);
+          }
+        });
+
+        wrapper.appendChild(button);
+        wrapper.addEventListener("animationend", event => {
+          if (event.animationName === "giftDrop" && !wrapper.classList.contains("opened")) wrapper.remove();
+        }, { once: true });
+        layer.appendChild(wrapper);
+      }
+
+      function startGame() {
+        running = true;
+        toggle.textContent = words().pause;
+        layer.querySelectorAll(".falling-gift").forEach(gift => gift.style.animationPlayState = "running");
+        if (!spawnTimer) spawnTimer = window.setInterval(spawnGift, 1050);
+        statusEl.textContent = words().ready;
+      }
+      function pauseGame() {
+        running = false;
+        toggle.textContent = words().resume;
+        layer.querySelectorAll(".falling-gift").forEach(gift => gift.style.animationPlayState = "paused");
+        if (spawnTimer) { window.clearInterval(spawnTimer); spawnTimer = null; }
+        statusEl.textContent = words().resume;
+      }
+
+      toggle.addEventListener("click", () => running ? pauseGame() : startGame());
+      updateScore();
+      setLanguage(language);
+      startGame();
     })();
   </script>
 
