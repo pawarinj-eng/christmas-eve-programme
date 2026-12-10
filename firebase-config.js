@@ -1,11 +1,12 @@
-// Copy the Firebase Web App configuration from Firebase Console > Project settings > Your apps.
-// These client config values are intended to be public; never put service-account keys here.
+// Firebase Web App configuration for Chanalai Christmas Gift Catch.
+// These client-side values are intended to be public. Never place service-account keys here.
 export const firebaseConfig = {
-  apiKey: "PASTE_API_KEY_HERE",
-  authDomain: "PASTE_PROJECT_ID_HERE.firebaseapp.com",
-  databaseURL: "https://PASTE_DATABASE_NAME.REGION.firebasedatabase.app",
-  projectId: "PASTE_PROJECT_ID_HERE",
-  storageBucket: "PASTE_PROJECT_ID_HERE.firebasestorage.app",
-  messagingSenderId: "PASTE_MESSAGING_SENDER_ID_HERE",
-  appId: "PASTE_APP_ID_HERE"
+  apiKey: "AIzaSyCXrlcnwFBsHKAzJMeF7caItVlsWaxX0VA",
+  authDomain: "chanalai-christmas-game.firebaseapp.com",
+  databaseURL: "https://chanalai-christmas-game-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "chanalai-christmas-game",
+  storageBucket: "chanalai-christmas-game.firebasestorage.app",
+  messagingSenderId: "154061075527",
+  appId: "1:154061075527:web:a63d4b67f6b33bcfe8ed62",
+  measurementId: "G-KVEDMHDD44"
 };
